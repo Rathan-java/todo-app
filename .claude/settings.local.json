@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($ProgressPreference='SilentlyContinue'; \\(Invoke-WebRequest -UseBasicParsing -Uri 'https://api.ipify.org' -TimeoutSec 5\\).Content)",
+      "PowerShell(Test-NetConnection -ComputerName cluster0-shard-00-00.picanix.mongodb.net -Port 27017 -InformationLevel Quiet -WarningAction SilentlyContinue)",
+      "PowerShell(Resolve-DnsName -Name \"_mongodb._tcp.cluster0.picanix.mongodb.net\" -Type SRV -DnsOnly -ErrorAction SilentlyContinue)",
+      "PowerShell(Test-NetConnection -ComputerName ac-t3p05xb-shard-00-00.picanix.mongodb.net -Port 27017 -InformationLevel Detailed -WarningAction SilentlyContinue)",
+      "PowerShell($r = Test-NetConnection -ComputerName ac-t3p05xb-shard-00-00.picanix.mongodb.net -Port 27017 -WarningAction SilentlyContinue; \"Host: $\\($r.ComputerName\\)\"; \"RemoteAddr: $\\($r.RemoteAddress\\)\"; \"TcpSucceeded: $\\($r.TcpTestSucceeded\\)\")",
+      "PowerShell(Get-Process node -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(\"killed\")",
+      "Bash(node diag.js)",
+      "PowerShell(\"ok\")",
+      "PowerShell(\"--- GET / ---\"; \\(Invoke-WebRequest -UseBasicParsing -Uri http://localhost:5000/ -TimeoutSec 10\\).Content; \"`n--- GET /api/tasks ---\"; \\(Invoke-WebRequest -UseBasicParsing -Uri http://localhost:5000/api/tasks -TimeoutSec 10\\).Content)",
+      "PowerShell(\"--- POST /api/tasks \\(create\\) ---\"; $created = Invoke-RestMethod -Uri http://localhost:5000/api/tasks -Method POST -ContentType 'application/json' -Body '{\"title\":\"smoke-test task\"}'; $created | ConvertTo-Json -Compress; $id = $created._id; \"`n--- GET /api/tasks \\(after create\\) ---\"; \\(Invoke-WebRequest -UseBasicParsing -Uri http://localhost:5000/api/tasks\\).Content; \"`n--- DELETE /api/tasks/$id ---\"; \\(Invoke-WebRequest -UseBasicParsing -Uri \"http://localhost:5000/api/tasks/$id\" -Method DELETE\\).Content; \"`n--- GET /api/tasks \\(after delete\\) ---\"; \\(Invoke-WebRequest -UseBasicParsing -Uri http://localhost:5000/api/tasks\\).Content)",
+      "PowerShell(\"stopped\")"
+    ]
+  }
+}

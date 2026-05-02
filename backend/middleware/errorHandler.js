@@ -1,0 +1,14 @@
+// Centralized error handler. Express recognises this middleware by its 4 args.
+const errorHandler = (err, req, res, next) => {
+  console.error(err.stack);
+  const statusCode = res.statusCode && res.statusCode !== 200 ? res.statusCode : 500;
+  res.status(statusCode).json({
+    message: err.message || "Server Error",
+  });
+};
+
+const notFound = (req, res, next) => {
+  res.status(404).json({ message: `Route not found: ${req.originalUrl}` });
+};
+
+module.exports = { errorHandler, notFound };
