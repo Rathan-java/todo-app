@@ -95,33 +95,71 @@ export default function App() {
   };
 
   return (
-    <div className="container">
-      <header>
-        <h1>Task Tracker</h1>
-        <p className="subtitle">A simple full-stack task manager</p>
-      </header>
+    <div className="page">
+      <aside className="poster poster-left" aria-hidden="true">
+        <div className="poster-card poster-card-1">
+          <span className="poster-emoji">✨</span>
+          <p className="poster-quote">Small steps every day.</p>
+          <p className="poster-author">— keep going</p>
+        </div>
+        <div className="poster-card poster-card-2">
+          <span className="poster-emoji">🚀</span>
+          <p className="poster-quote">Done is better than perfect.</p>
+          <p className="poster-author">— ship it</p>
+        </div>
+        <div className="poster-card poster-card-3">
+          <span className="poster-emoji">🌱</span>
+          <p className="poster-quote">Progress, not perfection.</p>
+          <p className="poster-author">— grow daily</p>
+        </div>
+      </aside>
 
-      <div className="card">
-        <TaskForm onAdd={handleAdd} />
+      <div className="container">
+        <header>
+          <h1>Task Tracker</h1>
+          <p className="subtitle">A simple full-stack task manager</p>
+        </header>
 
-        {error && <div className="error">{error}</div>}
+        <div className="card">
+          <TaskForm onAdd={handleAdd} />
 
-        {loading ? (
-          <div className="loading">
-            <span className="spinner" aria-hidden="true" />
-            <span>Loading tasks...</span>
-          </div>
-        ) : (
-          <TaskList
-            tasks={tasks}
-            onToggle={handleToggle}
-            onUpdate={handleUpdate}
-            onDelete={handleDelete}
-          />
-        )}
+          {error && <div className="error">{error}</div>}
 
-        <StatsBar tasks={tasks} />
+          {loading ? (
+            <div className="loading">
+              <span className="spinner" aria-hidden="true" />
+              <span>Loading tasks...</span>
+            </div>
+          ) : (
+            <TaskList
+              tasks={tasks}
+              onToggle={handleToggle}
+              onUpdate={handleUpdate}
+              onDelete={handleDelete}
+            />
+          )}
+
+          <StatsBar tasks={tasks} />
+        </div>
       </div>
+
+      <aside className="poster poster-right" aria-hidden="true">
+        <div className="poster-card poster-card-4">
+          <span className="poster-emoji">⭐</span>
+          <p className="poster-quote">Dream it. Plan it. Do it.</p>
+          <p className="poster-author">— take action</p>
+        </div>
+        <div className="poster-card poster-card-5">
+          <span className="poster-emoji">💪</span>
+          <p className="poster-quote">One task at a time.</p>
+          <p className="poster-author">— stay focused</p>
+        </div>
+        <div className="poster-card poster-card-6">
+          <span className="poster-emoji">🔥</span>
+          <p className="poster-quote">You got this!</p>
+          <p className="poster-author">— believe</p>
+        </div>
+      </aside>
     </div>
   );
 }
